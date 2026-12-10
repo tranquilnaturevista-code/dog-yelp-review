@@ -67,6 +67,14 @@ def gate_problems(text):
         problems.append("entry must not contain double spaces")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         problems.append("entry contains control characters")
+    # A Yelp review needs its star rating: exactly five star
+    # glyphs (filled ★ or empty ☆) up front, so a line that
+    # lost its rating in an edit cannot slip through the gate.
+    stars = text[:5]
+    if len(stars) != 5 or any(ch not in "★☆" for ch in stars):
+        problems.append("entry must open with a five-star rating (★/☆)")
+    elif not text[5:6] == " ":
+        problems.append("star rating must be followed by a space")
     return problems
 
 
